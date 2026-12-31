@@ -44,3 +44,5 @@ dialog::backdrop{background:#0008}
 #entry{display:flex;flex-direction:column;gap:10px}
 #entry input{background:var(--bg)}
 #amount{font-size:28px}
+.grid.mini{grid-template-columns:repeat(4,1fr);gap:6px;margin:0}
+.grid.mini button{padding:10px 2px;font-size:14px}

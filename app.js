@@ -93,9 +93,11 @@ function calPage() {
     }
     body += '</div></div>';
   }
-  const detail = mode === 'month'
-    ? `<div class="card"><h2>${md(cur)} 明细 · ${yuan(sum(between(cur, cur)))}</h2>${entryList(between(cur, cur))}</div>`
-    : `<div class="card"><h2>明细</h2>${entryList(list, mode === 'week')}</div>`;
+  const day = between(cur, cur);
+  let detail = `<div class="card"><h2>${md(cur)} 明细 · ${yuan(sum(day))}</h2>${entryList(day)}
+      <p class="mute" style="margin:10px 0 6px">补记到 ${md(cur)}</p>
+      <div class="grid mini">${activeCats().map(c => `<button data-cat="${c.id}">${esc(c.name)}</button>`).join('')}</div></div>`;
+  if (mode === 'week') detail += `<div class="card"><h2>本周明细</h2>${entryList(list, true)}</div>`;
   return seg('mode', [['day', '日'], ['week', '周'], ['month', '月']], mode) +
     `<div class="card head"><div class="row"><button data-step="-1" aria-label="上一个">‹</button><b>${title}</b><button data-step="1" aria-label="下一个">›</button></div>
      <div class="big">${yuan(sum(list))}</div></div>${body}${detail}`;
@@ -226,7 +228,7 @@ document.addEventListener('click', ev => {
     state.cat = d.cat;
     $('#entry-title').textContent = catName(d.cat);
     $('#amount').value = '';
-    $('#date').value = iso(new Date());
+    $('#date').value = iso(state.tab === 'cal' ? state.cursor : new Date());
     $('#sheet').showModal();
     $('#amount').focus(); // 须在点击事件内同步调用，iOS 才弹键盘
     return;
