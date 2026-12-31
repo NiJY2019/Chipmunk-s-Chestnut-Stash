@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="记账">
+<meta name="theme-color" content="#0f766e">
+<title>记账</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="view"></main>
+<nav id="nav">
+  <button data-tab="add">记账</button>
+  <button data-tab="cal">日历</button>
+  <button data-tab="stats">分析</button>
+  <button data-tab="set">设置</button>
+</nav>
+<dialog id="sheet">
+  <form id="entry" method="dialog">
+    <h2 id="entry-title"></h2>
+    <input id="amount" type="text" inputmode="decimal" placeholder="金额（元）" autocomplete="off">
+    <input id="date" type="date">
+    <div class="row">
+      <button type="button" id="cancel">取消</button>
+      <button type="submit" class="primary">记一笔</button>
+    </div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
